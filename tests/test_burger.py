@@ -1,3 +1,4 @@
+
 import pytest
 from unittest.mock import Mock
 
@@ -6,11 +7,16 @@ from praktikum.burger import Burger
 
 class TestBurger:
 
-    # Проверка создания пустого бургера
-    def test_init_creates_empty_burger(self):
+    # Проверка создания бургера без булки
+    def test_init_creates_burger_without_bun(self):
         burger = Burger()
 
         assert burger.bun is None
+
+    # Проверка создания бургера без ингредиентов
+    def test_init_creates_burger_without_ingredients(self):
+        burger = Burger()
+
         assert burger.ingredients == []
 
     # Проверка установки булочки
@@ -125,4 +131,4 @@ class TestBurger:
             "Price: 250"
         )
 
-        assert burger.get_receipt() == expected_receipt	
+        assert burger.get_receipt() == expected_receipt
